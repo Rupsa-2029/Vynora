@@ -1,0 +1,22 @@
+Vynora Calls 5.0 beta • 22 December 2026
+Base GitHub revision 29d036b4bddf50a4468094d4f66f1443a4a2d8df
+
+LOCAL CHECKS
+• Node 24.24.0, SQLite/libSQL. Room creation, direct ringing, duplicate and expired calls, private-call access checks, guest admission, transfer ticket replay rejection, group isolation, same-origin camera invitations and mailbox separation passed.
+• Generated TURN REST credentials and local coturn 4.6.1 on loopback. Two Chrome 151 clients reported relay as both local and remote candidate types with relay-only enforcement. The generated TLS config also parsed with a temporary test certificate. Public DNS, trusted certificates and cross-network routing were not tested.
+• Four simulated clients. Group chat, shared whiteboard, captions, recording refusal, camera and mic changes and host termination passed.
+• Playwright, Chrome for Testing 151, synthetic camera and microphone. 390-pixel and laptop-width viewports passed. Pairing, voice, video, declining, hanging up, screen sharing, room approval, messages, file transfer, quizzes, editor and device handoff passed. One early voice call exceeded the original test wait. Two repeat runs passed with a longer timeout. No call latency guarantee.
+• A WebM recording was downloaded after consent and withdrawal. ffprobe detected audio and video tracks. Test data were synthetic.
+• Encrypted Bengali text and a recorded voice message reached the paired profile. The on-device translation and speech APIs were mocked for Bengali input and Hindi output. The language model and synthesized sound were not evaluated.
+• QuickJS produced the expected result and interrupted an infinite loop. Two browser profiles synchronized play and pause on the same local audio file.
+• Personal call transferred to a third isolated profile. The old profile lost access. The replacement connected with camera and mic off.
+• Simulated Web Push subscription fan-out, expiry cleanup, service worker open and decline actions, stale notification suppression and cancellation passed. No push provider accepted a real production subscription.
+• Android platform 35 compiled and packaged an unsigned APK. A Windows x64 executable cross-compiled. Both build checks used a reserved invalid hostname. These are not installable production releases.
+
+PHYSICAL-DEVICE CHECKLIST STILL OPEN
+1. Deploy a matching preview backend and private relay. Sign native clients with the owner's key and verified origin.
+2. Pair one real phone and one laptop, plus a second device on the same side. Test open, background, window closed, locked, alerts disabled and network offline. Force-stop is distinct from closing the window. Check notification expiry and first-answer-wins.
+3. Repeat voice and video from separate networks. Force TURN UDP and TLS separately. Move from Wi-Fi to a mobile carrier and back with audio active. Check both endpoints and stale calls.
+4. Test permission denial, lock-screen audio, PiP, Bluetooth, Android storage picker, low disk space and a ten-minute recording. Confirm withdrawal stops media capture and a playable clip remains.
+5. Test real Bengali speech, Hindi subtitles and an installed Hindi voice. Check language downloads, offline behavior and original audio recovery. Check the same flow on a supported iPhone Home Screen installation.
+6. Exercise large-room encryption with disjoint keys, access roles, a small audience and measured load stages before setting capacity. Check cost and traffic alarms. Do not promise 100 or 1,000 participants based on room configuration.

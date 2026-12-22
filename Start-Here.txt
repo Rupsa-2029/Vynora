@@ -1,0 +1,35 @@
+Vynora Calls 5.0 beta
+
+PAIR AND CALL
+1. Open Calls & contacts on both devices. Enter a friend’s local name and choose Create private contact link.
+2. Share the link privately. Your friend enters your name, pastes the link and selects Save contact. Either of you can now choose Voice or Video.
+3. To ring another device you own, open Manage and choose Pair this side on another device. Paste that link on your second device. Never send this version to your friend. Whoever has a link can impersonate a participant and read messages.
+4. The first device to answer takes the call. A decline dismisses the call for all. Removing a contact stops local listening. If a link leaks, remove the old pairing on both sides and create a new one.
+
+BACKGROUND AND LOCK SCREEN
+Choose Enable call alerts after pairing. On the web, grant permission on each device. The site operator must configure push. On supported iPhones, add the HTTPS site to the Home Screen, open that icon, then grant permission. Alerts open Vynora so you choose whether to answer.
+The Android build uses an optional persistent listener. It polls about every five seconds while the window is away. This uses battery and network data. Tap Stop alerts on the ongoing notification to disable it. Grant microphone access from the unlocked app before testing a locked call. The lock screen offers audio only. System settings, Do Not Disturb, background restrictions, force-stop and connectivity affect delivery.
+If alerts are unavailable, keep Vynora open on the home screen. Calls expire after 55 seconds.
+
+BENGALI TO HINDI
+1. The speaker turns on their microphone. On a compatible browser, they open More → Captions & voice translation, select Bengali under I am speaking and tap Start captions.
+2. The listener selects Bengali under Other person speaks and Hindi under Translate incoming captions to. Tap Enable translation and let the language pack finish. Request their captions can ask the speaker to approve sharing in a private call.
+3. Tap Read translated captions aloud. Choose Lower original while reading or keep Original voice only. Use headphones.
+The translated voice is synthesized from captions and can lag. Recognition may use the speaker’s online speech service. Translation and Hindi speech require browser support and installed language resources. Original subtitles remain available if translation is unavailable. Stop sharing captions with the Stop button or by muting the mic.
+
+RECORD WITH PERMISSION
+Either participant in a private call can use More → Request recording. In a small meeting, the host must first lock the room under People. All other participants must approve. Anyone can withdraw in the red recording bar. The app stops on withdrawal, participant changes, disconnection or after ten minutes. Keep the window visible and enough free memory on your device until saving finishes.
+The web client downloads WebM or MP4. Retry with Save video if needed, or use the device share sheet when offered. The Android app opens the system file picker. Choose a local folder for phone storage. The Windows client saves WebM under Videos/Vynora. No automatic recording uploads occur. Close this page only after confirming the file plays.
+
+MESSAGES AND VOICEMAIL
+Open Messages below a saved contact. Re-pair old 4.0 contacts for a new message key. Type, attach media up to 1.2 MB or record a clip for up to 15 seconds. Preview and tap Send. After an unanswered outgoing call, choose Leave a voice or video message. Open the conversation to check for replies. Server delivery expires after seven days. No automatic contact or phone-number upload occurs.
+
+DURING THE CALL
+• More → Move call issues a single-use 90-second private transfer link. Open it on your own second device and tap Join. The old session closes. The new session starts muted with the camera off.
+• More → Verify call shows a code per direct peer. Compare with that person over another trusted channel.
+• More → Watch / listen works when everyone selects the same local media. Play, pause and seek are shared. The file stays local. Close the panel to continue listening. Use headphones to avoid echo.
+• More → Ask to flip camera requires the other person's approval for each switch. They must already have video on.
+• More → Picture in picture and Audio output depend on the operating system. Pair Bluetooth devices in system settings first.
+• The host can assign a small meeting to two breakout groups under More. Returning everyone restarts their connections. Stop recording first.
+• More → Code room supports local JavaScript execution. Use console.log to see output. Review shared code before running it.
+• Schedule a call from Manage, or use Schedule on the home screen. Import the calendar file to request a reminder ten minutes before the event. Your calendar controls notifications. The reminder does not place the call.

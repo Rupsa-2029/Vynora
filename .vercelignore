@@ -1,0 +1,15 @@
+.git
+.env*
+*.sqlite*
+*.keystore
+*.jks
+*.pem
+*.key
+turnserver.conf
+qa
+build
+dist
+static
+node_modules
+dependencies/node_modules
+server/node_modules

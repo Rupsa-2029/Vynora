@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "livekit-server-sdk": "^2.21.0"
+  },
+  "type": "module"
+}

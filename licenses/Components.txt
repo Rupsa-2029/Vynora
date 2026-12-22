@@ -1,0 +1,8 @@
+MediaPipe Tasks Vision and Selfie Segmenter by Google, Apache-2.0.
+LiveKit client SDK, Apache-2.0.
+@sapphi-red/web-noise-suppressor, MIT. RNNoise by Xiph.Org.
+Go, WebView2, Windows loader, and x/sys license notices included.
+MediaPipe BlazeFace short-range face detector, Google. Local inference only.
+
+TweetNaCl.js, public domain.
+QuickJS via quickjs-emscripten-core and @jitl/quickjs-singlefile-cjs-release-sync. See accompanying notices.

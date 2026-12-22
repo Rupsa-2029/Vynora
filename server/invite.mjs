@@ -1,0 +1,12 @@
+import { AccessToken, RoomServiceClient } from "livekit-server-sdk";
+import {randomUUID} from 'node:crypto';
+const {LIVEKIT_API_KEY:key,LIVEKIT_API_SECRET:secret,LIVEKIT_URL:url}=process.env;
+const [room,name,role]=process.argv.slice(2);
+if(!key||!secret||!url?.startsWith('wss://')||!room||!name||!['viewer','speaker'].includes(role)) throw Error('Set the LiveKit environment variables, then pass room, name and viewer or speaker.');
+const maxParticipants=Number(process.env.LIVEKIT_MAX_PARTICIPANTS||120);
+if(!Number.isInteger(maxParticipants)||maxParticipants<2||maxParticipants>1000)throw Error('Choose a tested capacity from 2 to 1000.');
+const service=new RoomServiceClient(url.replace(/^wss:/,'https:'),key,secret);
+if(!(await service.listRooms([room])).length)await service.createRoom({name:room,maxParticipants,emptyTimeout:600});
+const token=new AccessToken(key,secret,{identity:randomUUID(),name,ttl:900});
+token.addGrant({roomJoin:true,room,canSubscribe:true,canPublish:role==='speaker',canPublishData:true});
+console.log(await token.toJwt());
