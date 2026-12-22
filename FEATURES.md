@@ -15,7 +15,7 @@
 | 9 | Natural enhancement | Local face detector plus subtle blur and brightness inside the face region. Tested with a synthetic feed. Appearance on actual faces needs review. |
 | 10 | Translation | Opt-in speaker captions, on-device translation and synthesized speech. Bengali to Hindi routing tested with a mock. Language packs, voices and recognition vary. |
 | 11 | Cloud recording | Pending. Consent-based local recordings and device save/share controls are available. No server copy. |
-| 12 | Personal chat and media | Encrypted text, photos, audio and video. Seven-day retention, 1.2 MB attachments, 24 MB of encoded packets per thread. No unlimited storage. |
+| 12 | Personal chat and media | Encrypted text, photos, audio and video. Seven-day retention, 1.2 MB attachments, 24 MB of encoded packets per thread with libSQL. The hosted demo has a smaller 6 MB shared mailbox limit including metadata. |
 | 13 | Online compiler | Isolated local QuickJS runner with time and memory limits. C++, Java and Python remain editor-only. |
 | 14 | Breakouts | Two groups within a direct meeting. Server-side membership and signaling isolation tested. |
 | 15 | iPhone | Home Screen web app with conditional Web Push. No native iOS binary, CallKit integration or physical iPhone test. |

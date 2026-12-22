@@ -1,4 +1,5 @@
 import {database,allowed} from './db.js'
+import {trial,TrialFull} from './trial.js'
 import {issueRelay} from './turn.js'
 import {notifyDevices,register} from './push.js'
 import {meetings} from '../meetings.js'
@@ -30,19 +31,38 @@ export const gateway=path=>async(req,res)=>{
   const raw=JSON.stringify(body)
   if(raw.length>(op==='postMail'?1800200:52000))return fail(413,'Request too large.')
   try{
-    const db=await database()
-    const scope=path==='camera'?'camera':op
-    if((limited[scope]||scope==='camera')&&!await allowed(db,req,scope,limited[scope]||120))return fail(429,'Too many requests. Please wait a minute.')
-    if(op==='subscribe'||op==='pushConfig'||op==='postMail'||op==='readMail'){
-      const out=await (op.endsWith('Mail')?mailbox:register)(db,body)
-      return out?res.status(200).json(out):fail(400,'Invalid device or message, or mailbox full.')
+    if(path==='meet'&&op==='pushConfig')return res.status(200).json(await register(null,body))
+    const blob=process.env.VYNORA_STORAGE==='blob-trial'
+    if(blob&&(process.env.VYNORA_DB_URL||process.env.VYNORA_DB_TOKEN))throw Error('Select a single storage backend')
+    const run=async(kind,task)=>blob?trial(kind,task):task(await database())
+    const isMail=path==='meet'&&(op==='postMail'||op==='readMail')
+    const result=await run(isMail?'mail':'calls',async db=>{
+      const scope=path==='camera'?'camera':op
+      if((limited[scope]||scope==='camera')&&!await allowed(db,req,scope,limited[scope]||120))
+        return {status:429,data:{message:'Too many requests. Please wait a minute.'}}
+      if(isMail||(path==='meet'&&op==='subscribe')){
+        const out=await (isMail?mailbox:register)(db,body)
+        return out?{status:200,data:out}:{status:400,data:{message:'Invalid device or message, or mailbox full.'}}
+      }
+      const request=new Request('https://localhost/api/'+path,{method:'POST',headers:{'content-type':'application/json'},body:raw})
+      const notifications=[]
+      const push=(...args)=>notifications.push(args)
+      const response=path==='camera'?await camera.fetch(request,{DB:db}):await meetings(request,db,push)
+      const data=await response.json()
+      if(path==='session'&&response.ok&&!data.pending)data.iceServers=issueRelay()
+      if(path==='meet'&&op==='sync'&&response.ok&&body.awaitingRelay===true&&!data.pending)data.iceServers=issueRelay()
+      return {status:response.status,data,notifications}
+    })
+    // Resolve recipients only after commit. Cleanup of dead endpoints also
+    // goes through a fresh transaction and can't replay a sent notification.
+    for(const args of result.notifications||[]){
+      const db={execute:(...params)=>run('calls',conn=>conn.execute(...params))}
+      await notifyDevices(db,...args).catch(()=>{})
     }
-    const request=new Request('https://localhost/api/'+path,{method:'POST',headers:{'content-type':'application/json'},body:raw})
-    const push=(...args)=>notifyDevices(db,...args).catch(()=>{})
-    const response=path==='camera'?await camera.fetch(request,{DB:db}):await meetings(request,db,push)
-    const data=await response.json()
-    if(path==='session'&&response.ok&&!data.pending)data.iceServers=issueRelay()
-    if(path==='meet'&&op==='sync'&&response.ok&&body.awaitingRelay===true&&!data.pending)data.iceServers=issueRelay()
-    return res.status(response.status).json(data)
-  }catch{return fail(503,'Service unavailable. Check the shared database configuration.')}
+    return res.status(result.status).json(result.data)
+  }catch(e){
+    if(e instanceof TrialFull)return fail(507,'Trial storage is full. Please try later.')
+    console.error('Vynora storage operation failed',e.name,e.code||'')
+    return fail(503,'Service unavailable. Check the shared database configuration.')
+  }
 }

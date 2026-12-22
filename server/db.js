@@ -1,7 +1,7 @@
 import { createClient } from '@libsql/client'
 import { createHash } from 'node:crypto'
 
-const schema = [
+export const schema = [
   'CREATE TABLE IF NOT EXISTS rooms(guest TEXT PRIMARY KEY,host TEXT UNIQUE NOT NULL,offer TEXT NOT NULL,answer TEXT,expires INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS meetings(code TEXT PRIMARY KEY,payload TEXT NOT NULL,expiry INTEGER NOT NULL,rev INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS devices(address TEXT,device TEXT,subscription TEXT NOT NULL,expires INTEGER NOT NULL,PRIMARY KEY(address,device))',

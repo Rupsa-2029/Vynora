@@ -43,6 +43,10 @@ if(now-host.at>65000)return error('Host disconnected.',410);
 state.members=state.members.filter(p=>now-p.at<65000);
 state.waiting=(state.waiting||[]).filter(p=>now-p.at<65000);
 let me=state.members.find(p=>p.key===key),queued=state.waiting.find(p=>p.key===key),out={};
+// Keep polling read-only between heartbeats on the bandwidth-limited trial.
+const quietSync=op==='sync'&&db.heartbeatMs&&(
+ (me&&!me.inbox.length&&now-me.at<db.heartbeatMs)||
+ (queued&&now-queued.at<db.heartbeatMs))
 if(state.direct){
  if(op==='decline'&&!state.answered&&state.direct===data.direct||op==='leave'&&me){
   const changed=await sql('DELETE FROM meetings WHERE code=? AND rev=?',room,row.rev).run();
@@ -121,6 +125,7 @@ if(!peer||peer===me||state.groups&&peer.group!==me.group||!['offer','answer'].in
 peer.inbox=peer.inbox.filter(m=>m.from!==me.id);peer.inbox.push({from:me.id,kind,sdp})
 }else return error('Invalid action',403)
 }
+if(quietSync)return send(out)
 const result=await sql('UPDATE meetings SET payload=?,rev=rev+1 WHERE code=? AND rev=?',JSON.stringify(state),room,row.rev).run();
 if(result.meta.changes)return send(out)
 }
