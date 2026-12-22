@@ -62,7 +62,10 @@ export const gateway=path=>async(req,res)=>{
     return res.status(result.status).json(result.data)
   }catch(e){
     if(e instanceof TrialFull)return fail(507,'Trial storage is full. Please try later.')
-    console.error('Vynora storage operation failed',e.name,e.code||'')
+    // Only fixed error categories go into logs. Provider messages can include private values.
+    const reason=['etag','already exists','rate limit','invalid token','contenttype','if-match','ifmatch','forbidden','timed out','not allowed','failed to fetch'].find(tag=>e.message?.toLowerCase().includes(tag))
+    const line=e.stack?.match(/(?:trial|gateway|meetings|db)\.js:\d+/)?.[0]
+    console.error('Vynora storage operation failed',e.constructor.name,e.code||reason||'unknown',line||'unknown')
     return fail(503,'Service unavailable. Check the shared database configuration.')
   }
 }

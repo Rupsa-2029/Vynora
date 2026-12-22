@@ -10,6 +10,7 @@ const storage={
   async get(path,options){
     assert.equal(options.access,'private')
     assert.equal(options.useCache,false)
+    assert.equal(options.headers['accept-encoding'],'identity')
     const f=files.get(path)
     if(!f)return null
     return {statusCode:200,blob:{etag:f.etag,size:Buffer.byteLength(f.data)},stream:new Response(f.data).body}

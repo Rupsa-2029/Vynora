@@ -57,9 +57,10 @@ function adapter(sqlite){
 export async function trial(kind,work,storage={get,put}){
   const path='vynora/v1/'+kind+'.json'
   for(let attempt=0;attempt<6;attempt++){
-    const file=await storage.get(path,{access:'private',useCache:false})
+    // Conditional writes need the source ETag, not a compressed variant.
+    const file=await storage.get(path,{access:'private',useCache:false,headers:{'accept-encoding':'identity'}})
     if(file && (file.statusCode!==200 || !file.blob.etag || file.blob.size>limits[kind]))
-      throw Error('Invalid snapshot')
+      throw Object.assign(Error('Invalid snapshot'),{code:'INVALID_SNAPSHOT'})
     const state=file?await new Response(file.stream).json():null
     const sqlite=new DatabaseSync(':memory:')
     try{
@@ -72,7 +73,7 @@ export async function trial(kind,work,storage={get,put}){
       if(Buffer.byteLength(data)>limits[kind]) throw new TrialFull()
       try{
         await storage.put(path,data,{
-          access:'private',addRandomSuffix:false,contentType:'application/json',
+          access:'private',addRandomSuffix:false,contentType:'application/octet-stream',
           allowOverwrite:!!file,...(file?{ifMatch:file.blob.etag}:{})
         })
         return result
@@ -84,5 +85,5 @@ export async function trial(kind,work,storage={get,put}){
     }finally{sqlite.close()}
     await delay(30+Math.random()*60*(attempt+1))
   }
-  throw Error('Concurrent changes, retry later')
+  throw Object.assign(Error('Concurrent changes, retry later'),{code:'REVISION_CONFLICT'})
 }
