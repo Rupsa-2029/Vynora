@@ -1,8 +1,16 @@
-# Vynora Calls 5.0 beta
+# Vynora Calls · 5.0 beta
 
-[User guide](Start-Here.txt) · [Feature status](FEATURES.md) · [Release checks](Test-Report.txt) · [Deployment](deploy/README.md)
+Vynora is a WebRTC app for one-to-one voice and video calls, small group meetings and encrypted personal chat. Share a screen, send a voice or video message, or save a recording on your device after everyone agrees.
 
-This is a source release for a private trial. Web, Android WebView and Windows WebView2 clients share the meeting UI. Install the matching backend before upgrading clients. The package creates no cloud account or paid resource. A public relay, database, bandwidth and device testing still need an operator.
+[Open the web app](https://vynora-neon.vercel.app) · [User guide](Start-Here.txt) · [Feature status](FEATURES.md) · [Test report](Test-Report.txt) · [Deployment guide](deploy/README.md)
+
+## What you can do
+
+- **Talk across languages.** A speaker can share live captions. On supported devices, a listener can translate them, for example from Bengali to Hindi, and hear the translated text read aloud.
+- **Call a trusted contact.** Pair using a private link, enable incoming call alerts on compatible devices and transfer an active call with a one-time code.
+- **Meet in a small group.** Invite up to four people in total, share a screen and split into two breakout groups.
+
+The web app, Android WebView and Windows WebView2 clients share the same meeting interface. This beta is intended for small trials. Calls and chat require a configured backend. Calls across restrictive networks also need a TURN relay. Check the [feature status](FEATURES.md) for browser, device and server requirements.
 
 ## Run locally on a laptop
 
